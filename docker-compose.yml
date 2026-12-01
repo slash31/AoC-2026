@@ -1,0 +1,22 @@
+name: aoc-2026
+
+services:
+  haproxy:
+    image: haproxy:3.2
+    ports:
+      - "8080:8080"
+      - "8404:8404"
+    volumes:
+      - ./haproxy:/usr/local/etc/haproxy:ro
+      - ./solutions:/aoc/solutions:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    image: python:3.13-alpine
+    command: ["python", "-u", "/app/server.py"]
+    volumes:
+      - ./backend:/app:ro
+    restart: unless-stopped
+
